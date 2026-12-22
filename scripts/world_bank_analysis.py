@@ -301,7 +301,7 @@ def perform_nmf(master_df):
             print(f"  {indicators[idx]}: {topic[idx]:.4f}")
 
 def perform_tensor_decomp(master_df):
-    # This is the Extra Work part: Tensor decomposition (3D: Country x Year x Indicator)
+    # Tensor decomposition keeps the year as its own axis: country x year x indicator
     print("\n=== TENSOR DECOMPOSITION ===")
     
     # 1. Pivot but keep Year in the index
