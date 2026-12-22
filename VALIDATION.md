@@ -29,3 +29,11 @@ The behaviour was compared before and after on the committed CSVs. All six clean
 ## Pinned dependencies and a sharper reading of the shuffle test, 2026-11-09
 
 `requirements.txt` listed package names only. It now pins the versions recorded in `outputs/structure_findings.json`, plus the other packages at the versions that were installed when `python scripts/structure_analysis.py` was rerun. That rerun reproduced the committed findings file byte for byte. The README previously said the latent-group reading was "not supported" because NMF "barely" beat shuffled columns. At rank 2 the real data beats all 40 shuffles, a permutation p of at most 0.024, so the structure is statistically real. It is small, about 4% of the error, which is why it still does not support reading the components as indicator groups. The wording now says both.
+
+## The database step can now fail, 2026-12-22
+
+`sql/build_database.py` caught every error, printed it and exited with status 0. The CI step "Rebuild SQL database from committed data" would have passed with a missing or broken file. Errors now stop the script, and it also stops when the database does not hold the 10,095 observations the README quotes.
+
+- The script had its own copy of the cleaning code. It now uses `wb_indicators.prepare`, the same functions as the analysis. The three tables were compared with those of the old script and are identical row by row.
+- The 10-year average is now a SQL window function. It was computed in pandas. The printed output is the same.
+- `sql/` is now linted in CI and in the Makefile, and two new tests cover a missing file, a broken file and an indicator without values.
